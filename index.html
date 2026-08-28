@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frías Facturación — MVP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Frías Facturación</h1>
+      <p>MVP de sistema de facturación</p>
+    </div>
+    <button id="newInvoice" class="btn secondary">+ Nueva factura</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="section-title"><h2>Datos de la factura</h2><span id="invoiceNumber"></span></div>
+      <div class="grid">
+        <label>Cliente<input id="customer" placeholder="Nombre del cliente"></label>
+        <label>RNC/Cédula<input id="document" placeholder="000-0000000-0"></label>
+        <label>Fecha<input id="date" type="date"></label>
+        <label>ITBIS (%)<input id="tax" type="number" min="0" step="0.01" value="18"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>Productos / servicios</h2><button id="addItem" class="btn primary">+ Agregar</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Descripción</th><th>Cant.</th><th>Precio</th><th>Total</th><th></th></tr></thead>
+          <tbody id="items"></tbody>
+        </table>
+      </div>
+      <div class="totals">
+        <div><span>Subtotal</span><strong id="subtotal">RD$ 0.00</strong></div>
+        <div><span>ITBIS</span><strong id="taxTotal">RD$ 0.00</strong></div>
+        <div class="grand"><span>Total</span><strong id="grandTotal">RD$ 0.00</strong></div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="save" class="btn primary">Guardar factura</button>
+      <button id="print" class="btn secondary">Imprimir / PDF</button>
+      <button id="clear" class="btn danger">Limpiar</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>Facturas guardadas</h2><span id="count">0</span></div>
+      <div id="savedInvoices" class="saved"></div>
+    </section>
+  </main>
+
+  <footer>Proyecto académico — MVP desarrollado con HTML, CSS y JavaScript + asistencia de IA.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
